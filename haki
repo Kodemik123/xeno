@@ -1,0 +1,90 @@
+--[[ 
+██╗  ██╗███████╗███╗   ██╗ ██████╗ 
+╚██╗██╔╝██╔════╝████╗  ██║██╔═══██╗
+ ╚███╔╝ █████╗  ██╔██╗ ██║██║   ██║
+ ██╔██╗ ██╔══╝  ██║╚██╗██║██║   ██║
+██╔╝ ██╗███████╗██║ ╚████║╚██████╔╝
+╚═╝  ╚═╝╚══════╝╚═╝  ╚═══╝ ╚═════╝
+
+        🚀 XENO HUB — GODMODE + FLY 🚀
+------------------------------------------------
+IMPORTANT:
+
+Use FULL script below:
+
+loadstring(game:HttpGet("PASTE_LINK_TUTAJ"))()
+
+------------------------------------------------
+Works with Xeno Executor
+------------------------------------------------
+]]
+
+if not game:IsLoaded() then
+    game.Loaded:Wait()
+end
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+repeat wait() until player.Character
+
+-- GODMODE (stabilny)
+spawn(function()
+while true do
+wait(0.2)
+
+local char = player.Character
+if char then
+
+local hum = char:FindFirstChildOfClass("Humanoid")
+
+if hum then
+hum.Health = hum.MaxHealth
+hum:SetStateEnabled(Enum.HumanoidStateType.Dead,false)
+end
+
+end
+end
+end)
+
+-- FLY
+
+local flying = false
+
+spawn(function()
+
+while true do
+wait()
+
+if flying then
+
+local char = player.Character
+if char then
+
+local root = char:FindFirstChild("HumanoidRootPart")
+
+if root then
+
+root.Velocity = Vector3.new(0,40,0)
+
+end
+
+end
+
+end
+
+end
+
+end)
+
+-- toggle fly
+
+game:GetService("UserInputService").InputBegan:Connect(function(key)
+
+if key.KeyCode == Enum.KeyCode.F then
+
+flying = not flying
+
+end
+
+end)
